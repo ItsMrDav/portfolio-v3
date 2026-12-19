@@ -1,0 +1,124 @@
+/* ========================================
+   FRONTEND VISUAL - IDE + Live Preview
+   ======================================== */
+
+.viz-frontend-complex {
+  width: 440px; height: 240px;
+  background: #1e1e1e; /* VS Code dark */
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  overflow: hidden;
+  border: 1px solid #333;
+  font-family: 'JetBrains Mono', 'Menlo', monospace;
+}
+
+/* Sidebar (Activity Bar) */
+.v-ide-left-bar {
+  width: 40px; background: #333333;
+  display: flex; flex-direction: column; align-items: center; padding-top: 12px; gap: 16px;
+  border-right: 1px solid #252526;
+}
+.v-ide-icon { width: 22px; height: 22px; opacity: 0.5; background: #858585; mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; }
+.v-ide-icon.active { opacity: 1; border-left: 2px solid white; padding-left: 2px; }
+.v-ide-icon:nth-child(1) { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3C/svg%3E"); }
+.v-ide-icon:nth-child(2) { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E"); }
+.v-ide-icon:nth-child(3) { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3'/%3E%3Cline x1='8' y1='12' x2='16' y2='12'/%3E%3C/svg%3E"); }
+.v-ide-icon.bottom { margin-top: auto; margin-bottom: 12px; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z'/%3E%3C/svg%3E"); }
+
+
+.v-ide-workspace { flex: 1; display: flex; flex-direction: column; }
+
+/* Tabs */
+.v-ide-header { display: flex; height: 32px; background: #252526; overflow: hidden; }
+.v-ide-tab {
+  padding: 0 12px; display: flex; align-items: center; gap: 6px;
+  background: #2d2d2d; color: #858585; font-size: 11px; cursor: pointer;
+  border-right: 1px solid #1e1e1e; min-width: 100px;
+}
+.v-ide-tab.active { background: #1e1e1e; color: #fff; border-top: 2px solid var(--primary); }
+.file-icon { font-weight: bold; font-size: 10px; }
+.file-icon.ts { color: #3178c6; }
+.file-icon.css { color: #42a5f5; }
+
+/* Code + Preview Split */
+.v-ide-split { flex: 1; display: flex; position: relative; }
+
+/* Code Editor */
+.v-code-editor { flex: 1.2; display: flex; padding-top: 8px; background: #1e1e1e; }
+.v-line-numbers {
+  width: 32px; display: flex; flex-direction: column; align-items: flex-end; padding-right: 12px; gap: 4px;
+  color: #858585; font-size: 10px; opacity: 0.5; user-select: none;
+}
+.v-code-lines { flex: 1; font-size: 10px; line-height: 1.4; color: #d4d4d4; display: flex; flex-direction: column; gap: 4px; }
+.cline { display: flex; flex-wrap: wrap; align-items: center; }
+.cline.indent { padding-left: 12px; }
+.cline.indent-2 { padding-left: 24px; }
+
+/* Code Highlighting */
+.kwd { color: #c586c0; margin-right: 4px; }
+.comp, .tag { color: #4ec9b0; }
+.prop { color: #9cdcfe; }
+.str { color: #ce9178; }
+.num { color: #b5cea8; }
+.key { color: #9cdcfe; }
+.op { color: #d4d4d4; margin: 0 2px; }
+
+/* Live Preview */
+.v-live-preview {
+  flex: 1; background: #f8fafc; display: flex; flex-direction: column;
+  border-left: 1px solid #333;
+}
+.v-browser-bar {
+  height: 20px; background: #e2e8f0; display: flex; align-items: center; justify-content: center;
+  border-bottom: 1px solid #cbd5e1;
+}
+.v-url {
+  width: 80%; height: 12px; background: white; border-radius: 2px;
+  font-size: 8px; color: #64748b; display: flex; align-items: center; justify-content: center;
+}
+
+.v-preview-stage {
+  flex: 1; padding: 16px; display: flex; align-items: center; justify-content: center; position: relative;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 10px 10px;
+}
+
+/* Result Card */
+.v-ui-card {
+  width: 100px; padding: 12px; background: white; border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  display: flex; flex-direction: column; gap: 6px;
+  border: 1px solid #f1f5f9;
+  transform-origin: center;
+  animation: card-hover 4s ease-in-out infinite;
+}
+@keyframes card-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.v-ui-avatar { width: 24px; height: 24px; background: var(--primary); border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.v-ui-row { height: 6px; background: #e2e8f0; border-radius: 3px; }
+.v-ui-row.w-70 { width: 70%; } .v-ui-row.w-40 { width: 40%; }
+.v-ui-btn {
+  margin-top: 4px; height: 16px; background: var(--primary); color: white; border-radius: 4px;
+  font-size: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold;
+}
+
+/* Simulated Cursor */
+.v-ui-cursor {
+  width: 12px; height: 12px; 
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='white' stroke-width='2'%3E%3Cpath d='M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z'/%3E%3C/svg%3E");
+  background-size: contain; background-repeat: no-repeat;
+  position: absolute; top: 100%; left: 100%;
+  animation: cursor-demo 4s infinite ease-in-out;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+  z-index: 10;
+}
+@keyframes cursor-demo {
+  0% { top: 80%; left: 80%; transform: scale(1); }
+  45% { top: 50%; left: 50%; transform: scale(1); }
+  50% { top: 50%; left: 50%; transform: scale(0.8); } /* Click */
+  55% { top: 50%; left: 50%; transform: scale(1); }
+  100% { top: 80%; left: 80%; transform: scale(1); }
+}

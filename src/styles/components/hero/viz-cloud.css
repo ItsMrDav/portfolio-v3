@@ -1,0 +1,91 @@
+/* ========================================
+   CLOUD VISUAL - Deployment Dashboard
+   ======================================== */
+
+.viz-cloud {
+  width: 440px; height: 240px;
+  background: #0f172a;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+}
+
+/* Sidebar */
+.v-cloud-nav {
+  width: 40px; background: rgba(0,0,0,0.2);
+  border-right: 1px solid var(--glass-border);
+  display: flex; flex-direction: column; align-items: center; padding-top: 16px; gap: 12px;
+}
+.v-nav-icon { width: 20px; height: 20px; border-radius: 4px; background: rgba(255,255,255,0.05); }
+.v-nav-icon.active { background: var(--primary); }
+
+/* Main Dash Area */
+.v-cloud-dash {
+  flex: 1; display: flex; flex-direction: column; padding: 16px; gap: 12px;
+}
+
+.v-dash-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.v-dash-title { font-size: 10px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+.v-status-badge {
+  font-size: 9px; background: rgba(16, 185, 129, 0.1); color: #10b981;
+  padding: 2px 6px; border-radius: 99px; border: 1px solid rgba(16, 185, 129, 0.2);
+  display: flex; align-items: center; gap: 4px;
+}
+.v-status-badge::before { content: ''; width: 4px; height: 4px; background: #10b981; border-radius: 50%; box-shadow: 0 0 5px #10b981; }
+
+.v-metrics-row { display: flex; gap: 10px; }
+.v-metric-card {
+  flex: 1; background: #1e293b; border-radius: 6px; padding: 8px; border: 1px solid #334155;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.v-metric-label { font-size: 9px; color: #64748b; }
+.v-metric-val { font-size: 14px; font-weight: 700; color: white; font-family: var(--font-mono); }
+
+.v-mini-chart.cpu {
+  height: 20px; width: 100%;
+  background: repeating-linear-gradient(90deg, #1e293b, #1e293b 2px, #3b82f6 3px, #1e293b 4px);
+  mask-image: linear-gradient(to right, transparent, black 20%, black);
+}
+.v-metric-bar { width: 100%; height: 4px; background: #0f172a; border-radius: 2px; overflow: hidden; }
+.v-bar-fill { height: 100%; background: #a855f7; border-radius: 2px; }
+
+/* Map & Nodes */
+.v-deploy-map {
+  flex: 1; background: #020617; border-radius: 6px; border: 1px solid #1e293b;
+  position: relative; overflow: hidden;
+}
+.v-map-grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.v-server-node {
+  width: 8px; height: 8px; border-radius: 50%; background: #334155; position: absolute;
+  box-shadow: 0 0 0 2px #0f172a; z-index: 5;
+}
+.v-server-node.active { background: #10b981; box-shadow: 0 0 0 2px #0f172a, 0 0 10px rgba(16, 185, 129, 0.4); }
+.s1 { top: 30%; left: 20%; animation: pulse-node 2s infinite; }
+.s2 { top: 60%; left: 40%; animation: pulse-node 2s infinite 0.5s; }
+.s3 { top: 40%; left: 70%; animation: pulse-node 2s infinite 1s; }
+
+@keyframes pulse-node {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.v-traffic-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+.v-traffic-path {
+  stroke-dasharray: 10; stroke-dashoffset: 100;
+  animation: dash-flow 2s linear infinite; opacity: 0.6;
+}
+@keyframes dash-flow { to { stroke-dashoffset: 0; } }
+
+.v-bottom-logs {
+  font-size: 9px; color: #64748b; display: flex; align-items: center; gap: 6px;
+  background: #1e293b; padding: 4px 8px; border-radius: 4px;
+}
+.v-log-dot { width: 4px; height: 4px; background: #3b82f6; border-radius: 50%; animation: blink 1s infinite; }

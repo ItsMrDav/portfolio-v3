@@ -1,0 +1,115 @@
+/* ========================================
+   DESIGN VISUAL - Figma-like Interface
+   ======================================== */
+
+.viz-design {
+  width: 440px; height: 240px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+/* --- Left: Tools --- */
+.viz-design-tools {
+  width: 40px; background: rgba(255,255,255,0.02);
+  border-right: 1px solid var(--glass-border);
+  display: flex; flex-direction: column; align-items: center; padding-top: 16px; gap: 12px;
+}
+.v-tool {
+  width: 24px; height: 24px; border-radius: 4px; color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: bold;
+}
+.v-tool.active { background: var(--primary); color: white; }
+.v-tool.select svg { width: 14px; height: 14px; }
+.v-tool:hover:not(.active) { background: rgba(255,255,255,0.05); }
+
+/* --- Center: Stage --- */
+.viz-design-stage {
+  flex: 1; background: #0c0e12; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+.viz-mobile-artboard {
+  width: 140px; height: 200px;
+  background: white; border-radius: 16px;
+  position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+.v-notch {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 50px; height: 14px; background: black; border-radius: 0 0 8px 8px; z-index: 10;
+}
+.v-screen-content { padding: 25px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+
+.v-hero-header { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.v-avatar { width: 20px; height: 20px; background: #e2e8f0; border-radius: 50%; }
+.v-lines { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.vl { height: 3px; background: #e2e8f0; border-radius: 2px; }
+.vl.w-60 { width: 60%; } .vl.w-40 { width: 40%; }
+
+.v-card-element {
+  height: 60px; background: #f1f5f9; border-radius: 8px; padding: 6px;
+  position: relative; display: flex; gap: 6px;
+}
+.v-card-element.active-sel { border: 2px solid var(--primary); }
+.v-card-img { width: 40px; height: 100%; background: #cbd5e1; border-radius: 4px; }
+.v-card-row { flex: 1; height: 6px; background: #cbd5e1; border-radius: 3px; margin-top: 5px; }
+
+.v-sel-handles { position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px; pointer-events: none; }
+.vh { width: 5px; height: 5px; background: white; border: 1px solid var(--primary); position: absolute; z-index: 5; }
+.vh.tl { top: -2px; left: -2px; } .vh.tr { top: -2px; right: -2px; }
+.vh.bl { bottom: -2px; left: -2px; } .vh.br { bottom: -2px; right: -2px; }
+.v-measure-label { 
+  position: absolute; right: -30px; top: 50%; transform: translateY(-50%);
+  background: #ec4899; color: white; font-size: 8px; padding: 1px 3px; border-radius: 2px;
+}
+.v-measure-label::before {
+  content: ''; position: absolute; right: 100%; top: 50%; width: 6px; height: 1px; background: #ec4899;
+}
+
+.v-list-row { height: 20px; background: #f8fafc; border-radius: 6px; }
+
+/* --- Right: Properties --- */
+.viz-design-props {
+  width: 110px; background: rgba(255,255,255,0.02);
+  border-left: 1px solid var(--glass-border);
+  padding: 16px 12px; display: flex; flex-direction: column; gap: 16px;
+}
+
+.v-prop-group { display: flex; flex-direction: column; gap: 6px; }
+.v-label { font-size: 9px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+
+.v-align-row { display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 10px; }
+.v-input-row { 
+  background: rgba(255,255,255,0.05); padding: 4px; border-radius: 4px; 
+  display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+.v-color-box { width: 12px; height: 12px; background: #6366f1; border-radius: 2px; }
+.v-toggle { width: 20px; height: 10px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-left: auto; position: relative; }
+.v-toggle.on { background: var(--primary); }
+.v-toggle.on::after { content: ''; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px; background: white; border-radius: 50%; }
+
+/* --- Cursor Animation --- */
+.v-cursor-pointer {
+  position: absolute; top: 60%; left: 60%; z-index: 20;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+  animation: tool-interaction 6s infinite ease-in-out;
+}
+
+@keyframes tool-interaction {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-30px, -40px); } /* Move to card */
+  25% { transform: translate(-30px, -40px) scale(0.9); } /* Click */
+  30% { transform: translate(-30px, -40px) scale(1); }
+  50% { transform: translate(80px, 40px); } /* Move to props */
+  60% { transform: translate(80px, 40px) scale(0.9); }
+  65% { transform: translate(80px, 40px) scale(1); }
+  100% { transform: translate(0, 0); }
+}

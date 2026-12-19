@@ -1,0 +1,488 @@
+/* ========================================
+   HERO SECTION STYLES - BASE
+   ======================================== */
+
+/* Import visual component styles */
+@import './viz-design.css';
+@import './viz-frontend.css';
+@import './viz-backend.css';
+@import './viz-cloud.css';
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.hero__canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero__canvas > div,
+.hero__canvas > div > div,
+.hero__canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.hero__gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-hero);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* --- Main Header --- */
+.hero__header-wrapper {
+  margin-bottom: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  animation: fadeInDown 1s ease-out;
+}
+
+.hero__main-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  
+  /* Modern Gradient Shimmer */
+  background: linear-gradient(
+    135deg, 
+    #ffffff 0%,
+    #a5b4fc 25%, 
+    var(--primary) 50%, 
+    #a5b4fc 75%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  
+  text-transform: uppercase;
+  margin: 0;
+  
+  /* Animations */
+  animation: textGradientFlow 8s linear infinite;
+  position: relative;
+}
+
+@keyframes textGradientFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.hero__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  opacity: 0.6;
+}
+
+.hero__divider-line {
+  width: 40px;
+  height: 2px;
+  background: var(--glass-border);
+}
+
+.hero__divider-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--primary);
+}
+
+/* --- Visual Container & Animations --- */
+.hero__visual-container {
+  height: 280px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: var(--space-8);
+  perspective: 1500px;
+}
+
+.hero__visual-stage {
+  position: relative;
+  width: 480px;
+  height: 260px;
+  transform-style: preserve-3d;
+}
+
+.hero__visual-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9) translateY(40px) rotateX(20deg);
+  transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero__visual-item.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0) rotateX(0);
+  transition-delay: 0.1s;
+}
+
+/* --- Text Content --- */
+.hero__text-content {
+  margin-top: var(--space-4);
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hero__section-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+  opacity: 0.8;
+}
+
+.hero__section-title {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0;
+  color: #e2e8f0;
+  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.01em;
+  max-width: 600px;
+}
+
+/* --- Pagination --- */
+.hero__pagination {
+  position: relative;
+  margin-bottom: var(--space-8);
+  display: flex;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: var(--container-max);
+  justify-content: center;
+  padding: 0 var(--space-4);
+  z-index: 20;
+}
+
+.hero__pagination-btn {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  cursor: pointer;
+  width: 120px;
+  opacity: 0.5;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hero__pagination-btn:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.hero__pagination-btn.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__pagination-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: left;
+  letter-spacing: 0.2em;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  display: inline-block;
+  opacity: 0.5;
+}
+
+.hero__pagination-btn.active .hero__pagination-label {
+  color: #ffffff;
+  opacity: 1;
+  text-shadow: 0 0 15px rgba(255,255,255,0.4);
+  transform: translateX(2px);
+}
+
+.hero__pagination-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+
+.hero__pagination-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+  transition: width 0s linear;
+}
+
+/* The loading animation duration must match JavaScript interval (5000ms) */
+.hero__pagination-btn.active .hero__pagination-fill {
+  width: 100%;
+  transition: width 5s linear;
+}
+
+/* Loading sparkle effect on the active bar */
+.hero__pagination-btn.active .hero__pagination-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff, 0 0 15px var(--primary);
+}
+
+/* --- Animation Helpers --- */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Modern Reveal Animation for Title */
+@keyframes blurReveal {
+  0% { 
+    opacity: 0; 
+    filter: blur(10px); 
+    transform: translateY(10px) scale(0.98); 
+  }
+  100% { 
+    opacity: 1; 
+    filter: blur(0); 
+    transform: translateY(0) scale(1); 
+  }
+}
+
+.fade-in-up {
+  animation: blurReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* ========================================
+   RESPONSIVE STYLES
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .hero__content { 
+    padding: 0 var(--space-6); 
+    text-align: center; 
+  }
+  .hero__pagination { 
+    margin-bottom: var(--space-8); 
+    gap: var(--space-6);
+  }
+  .hero__pagination-btn { 
+    width: 100px; 
+  }
+}
+
+@media (max-width: 768px) {
+  .hero__content { 
+    padding-top: 100px; 
+    min-height: auto; 
+    gap: var(--space-4);
+  }
+  
+  .hero__header-wrapper {
+    margin-bottom: var(--space-6);
+  }
+  
+  .hero__main-headline { 
+    font-size: 1.6rem; 
+    margin-bottom: var(--space-4); 
+  }
+  
+  /* Pagination - add more spacing */
+  .hero__pagination { 
+    gap: var(--space-3); 
+    margin-bottom: var(--space-6); 
+    padding: 0 var(--space-2);
+  }
+  .hero__pagination-btn { 
+    width: 70px; 
+  }
+  .hero__pagination-label { 
+    font-size: 8px; 
+    letter-spacing: 0.08em; 
+  }
+  .hero__pagination-track {
+    height: 2px;
+  }
+  
+  /* Visual container - add proper spacing */
+  .hero__visual-container { 
+    height: 180px; 
+    margin-bottom: var(--space-6);
+    margin-top: var(--space-2);
+  }
+  .hero__visual-stage { 
+    transform: scale(0.72); 
+    transform-origin: center center; 
+  }
+  
+  .hero__section-title { 
+    font-size: 1.2rem; 
+    padding: 0 var(--space-4); 
+    max-width: 100%;
+  }
+  
+  .hero__text-content {
+    margin-top: var(--space-2);
+  }
+  
+  /* Ensure visuals keep relative size for scaling */
+  .viz-design, .viz-frontend-complex, .viz-backend, .viz-cloud { 
+    width: 440px; 
+    height: 240px; 
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__main-headline { 
+    font-size: 1.4rem; 
+  }
+  
+  .hero__pagination { 
+    gap: var(--space-2); 
+    margin-bottom: var(--space-5);
+  }
+  .hero__pagination-btn { 
+    width: 60px; 
+  }
+  .hero__pagination-label { 
+    font-size: 7px; 
+    letter-spacing: 0.05em;
+  }
+  
+  .hero__visual-container { 
+    height: 160px; 
+  }
+  .hero__visual-stage { 
+    transform: scale(0.62); 
+  }
+  
+  .hero__section-title { 
+    font-size: 1.1rem; 
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__content { 
+    padding-top: 80px; 
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+  
+  .hero__header-wrapper {
+    margin-bottom: var(--space-4);
+  }
+  
+  .hero__main-headline { 
+    font-size: 1.25rem; 
+  }
+  
+  .hero__pagination { 
+    gap: 4px;
+    margin-bottom: var(--space-4);
+  }
+  .hero__pagination-btn { 
+    width: 50px; 
+  }
+  .hero__pagination-label { 
+    display: none; /* Hide labels on very small screens */
+  }
+  
+  .hero__visual-container { 
+    height: 140px; 
+  }
+  .hero__visual-stage { 
+    transform: scale(0.55); 
+  }
+  
+  .hero__section-title { 
+    font-size: 1rem; 
+    padding: 0 var(--space-2);
+  }
+}
+
+@media (max-width: 360px) {
+  .hero__main-headline { 
+    font-size: 1.1rem; 
+  }
+  
+  .hero__pagination-btn { 
+    width: 40px; 
+  }
+  
+  .hero__visual-container { 
+    height: 120px; 
+  }
+  .hero__visual-stage { 
+    transform: scale(0.48); 
+  }
+  
+  .hero__section-title { 
+    font-size: 0.9rem; 
+  }
+}
