@@ -3,10 +3,10 @@
    ======================================== */
 
 /* Import visual component styles */
-@import './viz-design.css';
-@import './viz-frontend.css';
-@import './viz-backend.css';
-@import './viz-cloud.css';
+@import './viz-architecture.css';
+@import './viz-iac.css';
+@import './viz-finops.css';
+@import './viz-cloudops.css';
 
 .hero {
   position: relative;
@@ -127,7 +127,7 @@
 
 /* --- Visual Container & Animations --- */
 .hero__visual-container {
-  height: 280px;
+  height: 292px;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -138,8 +138,9 @@
 
 .hero__visual-stage {
   position: relative;
-  width: 480px;
-  height: 260px;
+  width: 600px;
+  height: 272px;
+  flex-shrink: 0;
   transform-style: preserve-3d;
 }
 
@@ -150,9 +151,14 @@
   width: 100%;
   height: 100%;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transform: scale(0.9) translateY(40px) rotateX(20deg);
-  transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 1;
+  transform: scale(0.92) translateY(28px) rotateX(14deg);
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.35s ease-out,
+    visibility 0s linear 0.22s;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -160,9 +166,14 @@
 
 .hero__visual-item.active {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  z-index: 2;
   transform: scale(1) translateY(0) rotateX(0);
-  transition-delay: 0.1s;
+  transition:
+    opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s,
+    visibility 0s linear 0s;
 }
 
 /* --- Text Content --- */
@@ -196,68 +207,129 @@
   max-width: 600px;
 }
 
-/* --- Pagination --- */
+/* --- Pagination (Cloud & FinOps Telemetry Tabs) --- */
 .hero__pagination {
   position: relative;
   margin-bottom: var(--space-8);
   display: flex;
-  gap: var(--space-8);
+  gap: 12px;
   width: 100%;
-  max-width: var(--container-max);
+  max-width: 680px;
   justify-content: center;
   padding: 0 var(--space-4);
   z-index: 20;
 }
 
 .hero__pagination-btn {
-  background: transparent;
-  border: none;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px 12px 12px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 6px;
   cursor: pointer;
-  width: 120px;
-  opacity: 0.5;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  overflow: hidden;
+  opacity: 0.72;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .hero__pagination-btn:hover {
-  opacity: 0.8;
+  opacity: 0.95;
   transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.75);
 }
 
 .hero__pagination-btn.active {
   opacity: 1;
   transform: translateY(0);
+  border-color: color-mix(in srgb, var(--primary-start) 55%, rgba(255, 255, 255, 0.14));
+  background: color-mix(in srgb, var(--primary) 13%, rgba(15, 23, 42, 0.82));
+  box-shadow:
+    0 6px 22px -6px color-mix(in srgb, var(--primary) 42%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero__pagination-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hero__pagination-title-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.hero__pagination-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color 0.3s ease, filter 0.3s ease;
+}
+
+.hero__pagination-btn.active .hero__pagination-icon {
+  color: var(--primary-start);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--primary-start) 70%, transparent));
 }
 
 .hero__pagination-label {
-  font-size: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--text-secondary);
   text-align: left;
-  letter-spacing: 0.2em;
-  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  position: relative;
-  display: inline-block;
-  opacity: 0.5;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 .hero__pagination-btn.active .hero__pagination-label {
   color: #ffffff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.32);
+}
+
+.hero__pagination-index {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-muted);
+  opacity: 0.7;
+  flex-shrink: 0;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.hero__pagination-btn.active .hero__pagination-index {
+  color: var(--primary-start);
   opacity: 1;
-  text-shadow: 0 0 15px rgba(255,255,255,0.4);
-  transform: translateX(2px);
 }
 
 .hero__pagination-track {
-  width: 100%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 2px;
-  background: rgba(255,255,255,0.1);
-  position: relative;
+  background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
-  border-radius: var(--radius-full);
 }
 
 .hero__pagination-fill {
@@ -266,28 +338,31 @@
   left: 0;
   height: 100%;
   width: 0%;
-  background: var(--primary);
-  box-shadow: 0 0 10px var(--primary);
-  transition: width 0s linear;
+  background: linear-gradient(90deg, var(--primary-start), var(--primary-end));
+  box-shadow: 0 0 10px var(--primary-start);
 }
 
-/* The loading animation duration must match JavaScript interval (5000ms) */
+/* Duration matches JavaScript auto-advance timeout (5000ms) */
 .hero__pagination-btn.active .hero__pagination-fill {
-  width: 100%;
-  transition: width 5s linear;
+  animation: heroPaginationFill 5s linear forwards;
 }
 
-/* Loading sparkle effect on the active bar */
+@keyframes heroPaginationFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Loading sparkle tip on the active bar */
 .hero__pagination-btn.active .hero__pagination-fill::after {
   content: '';
   position: absolute;
   top: 0;
   right: 0;
-  width: 4px;
+  width: 6px;
   height: 100%;
-  background: #fff;
+  background: #ffffff;
   border-radius: 50%;
-  box-shadow: 0 0 8px #fff, 0 0 15px var(--primary);
+  box-shadow: 0 0 8px #ffffff, 0 0 14px var(--primary-start);
 }
 
 /* --- Animation Helpers --- */
@@ -330,10 +405,11 @@
   }
   .hero__pagination { 
     margin-bottom: var(--space-8); 
-    gap: var(--space-6);
+    gap: 10px;
+    max-width: 620px;
   }
   .hero__pagination-btn { 
-    width: 100px; 
+    padding: 9px 10px 11px;
   }
 }
 
@@ -353,18 +429,21 @@
     margin-bottom: var(--space-4); 
   }
   
-  /* Pagination - add more spacing */
+  /* Pagination - compact telemetry tabs */
   .hero__pagination { 
-    gap: var(--space-3); 
+    gap: 8px; 
     margin-bottom: var(--space-6); 
     padding: 0 var(--space-2);
   }
   .hero__pagination-btn { 
-    width: 70px; 
+    padding: 8px 9px 10px;
+  }
+  .hero__pagination-index {
+    display: none;
   }
   .hero__pagination-label { 
-    font-size: 8px; 
-    letter-spacing: 0.08em; 
+    font-size: 9.5px; 
+    letter-spacing: 0.06em; 
   }
   .hero__pagination-track {
     height: 2px;
@@ -372,12 +451,12 @@
   
   /* Visual container - add proper spacing */
   .hero__visual-container { 
-    height: 180px; 
+    height: 224px; 
     margin-bottom: var(--space-6);
     margin-top: var(--space-2);
   }
   .hero__visual-stage { 
-    transform: scale(0.72); 
+    transform: scale(0.78); 
     transform-origin: center center; 
   }
   
@@ -392,9 +471,10 @@
   }
   
   /* Ensure visuals keep relative size for scaling */
-  .viz-design, .viz-frontend-complex, .viz-backend, .viz-cloud { 
-    width: 440px; 
-    height: 240px; 
+  .viz-architecture, .viz-iac, .viz-finops, .viz-cloudops { 
+    width: 580px; 
+    height: 264px; 
+    flex-shrink: 0;
   }
 }
 
@@ -404,22 +484,25 @@
   }
   
   .hero__pagination { 
-    gap: var(--space-2); 
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 340px;
+    gap: 8px; 
     margin-bottom: var(--space-5);
   }
   .hero__pagination-btn { 
-    width: 60px; 
+    padding: 8px 10px 10px;
   }
   .hero__pagination-label { 
-    font-size: 7px; 
-    letter-spacing: 0.05em;
+    font-size: 9.5px; 
+    letter-spacing: 0.06em;
   }
   
   .hero__visual-container { 
-    height: 160px; 
+    height: 196px; 
   }
   .hero__visual-stage { 
-    transform: scale(0.62); 
+    transform: scale(0.68); 
   }
   
   .hero__section-title { 
@@ -443,21 +526,22 @@
   }
   
   .hero__pagination { 
-    gap: 4px;
+    max-width: 310px;
+    gap: 6px;
     margin-bottom: var(--space-4);
   }
   .hero__pagination-btn { 
-    width: 50px; 
+    padding: 7px 9px 9px;
   }
   .hero__pagination-label { 
-    display: none; /* Hide labels on very small screens */
+    font-size: 9px;
   }
   
   .hero__visual-container { 
-    height: 140px; 
+    height: 164px; 
   }
   .hero__visual-stage { 
-    transform: scale(0.55); 
+    transform: scale(0.56); 
   }
   
   .hero__section-title { 
@@ -471,12 +555,12 @@
     font-size: 1.1rem; 
   }
   
-  .hero__pagination-btn { 
-    width: 40px; 
+  .hero__pagination {
+    max-width: 280px;
   }
   
   .hero__visual-container { 
-    height: 120px; 
+    height: 142px; 
   }
   .hero__visual-stage { 
     transform: scale(0.48); 

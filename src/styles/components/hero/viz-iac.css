@@ -1,0 +1,283 @@
+/* ========================================
+   IAC & DEVOPS VISUAL - Terraform + Infracost Gate
+   ======================================== */
+
+.viz-iac {
+  width: 580px;
+  height: 264px;
+  background: #0d111a;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  text-align: left;
+}
+
+/* Header Tabs */
+.v-iac-header {
+  height: 32px;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 12px;
+}
+
+.v-iac-tabs {
+  display: flex;
+  height: 100%;
+}
+
+.v-iac-tab {
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.5px;
+  color: #64748b;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.v-iac-tab.active {
+  background: #0d111a;
+  color: #f8fafc;
+  border-top: 2px solid var(--primary-start);
+}
+
+.v-iac-badge-tf {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--primary-start);
+}
+
+.v-iac-badge-hcl {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.v-iac-policy-pill {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+/* Split Body */
+.v-iac-split {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* Left: Terraform HCL Editor */
+.v-iac-editor {
+  width: 342px;
+  padding: 12px 12px 10px 8px;
+  display: flex;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: #0d111a;
+  overflow: hidden;
+}
+
+.v-iac-lines-num {
+  width: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 10px;
+  color: #475569;
+  font-size: 10px;
+  line-height: 1.72;
+  user-select: none;
+}
+
+.v-iac-code {
+  flex: 1;
+  font-size: 10px;
+  line-height: 1.72;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.v-hcl-line {
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.v-hcl-line--highlight {
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  border-left: 2px solid var(--primary-start);
+  padding-left: 4px;
+}
+
+.v-hcl-indent { padding-left: 10px; }
+.v-hcl-indent-2 { padding-left: 20px; }
+
+.hcl-kwd { color: #c084fc; }
+.hcl-res { color: #38bdf8; }
+.hcl-attr { color: #93c5fd; }
+.hcl-str { color: #34d399; }
+.hcl-num { color: #fbbf24; }
+.hcl-punc { color: #64748b; }
+
+/* Right: Pipeline + Infracost Diff */
+.v-iac-panel {
+  flex: 1;
+  background: #080c15;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Mini CI/CD Stepper */
+.v-iac-stages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.v-iac-stage {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+.v-iac-stage--active {
+  border-color: color-mix(in srgb, var(--primary-start) 60%, transparent);
+  color: #ffffff;
+}
+
+.v-iac-stage-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.v-iac-stage-dot--pulse {
+  background: var(--primary-start);
+  box-shadow: 0 0 6px var(--primary-start);
+  animation: blink 1.4s infinite;
+}
+
+.v-iac-connector {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.5), var(--primary-start));
+}
+
+/* Plan Diff Summary */
+.v-iac-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 9.5px;
+}
+
+.v-iac-diff-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #94a3b8;
+  opacity: 0;
+}
+
+.hero__visual-item.active .v-iac-diff-row {
+  animation: iacFadeIn 0.35s ease forwards;
+}
+
+.hero__visual-item.active .v-iac-diff-row:nth-child(1) { animation-delay: 0.06s; }
+.hero__visual-item.active .v-iac-diff-row:nth-child(2) { animation-delay: 0.14s; }
+.hero__visual-item.active .v-iac-diff-row:nth-child(3) { animation-delay: 0.22s; }
+
+@keyframes iacFadeIn {
+  from { opacity: 0; transform: translateX(4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.v-diff-add { color: #34d399; font-weight: 700; }
+.v-diff-mod { color: var(--accent-cyan); font-weight: 700; }
+.v-diff-ok  { color: #94a3b8; font-weight: 700; }
+
+/* Infracost Estimate Box */
+.v-iac-cost-box {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.v-iac-cost-label {
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #6ee7b7;
+  letter-spacing: 0.08em;
+}
+
+.v-iac-cost-value {
+  font-size: 17px;
+  font-weight: 700;
+  color: #34d399;
+  line-height: 1.1;
+}
+
+.v-iac-cost-value span {
+  font-size: 9px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.v-iac-cost-sub {
+  font-size: 8px;
+  color: #94a3b8;
+}
+
+/* Footer */
+.v-iac-footer {
+  height: 28px;
+  padding: 0 12px;
+  background: rgba(2, 6, 23, 0.85);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8.5px;
+  color: #64748b;
+}
+
+.v-iac-cmd {
+  color: #cbd5e1;
+}
+
+.v-iac-cmd-prompt {
+  color: var(--primary-start);
+  margin-right: 4px;
+}
+
+.v-iac-status-ok {
+  color: #34d399;
+}

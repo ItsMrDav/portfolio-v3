@@ -1,0 +1,305 @@
+/* ========================================
+   CLOUD OPS VISUAL - Live Fleet & Efficiency Telemetry
+   ======================================== */
+
+.viz-cloudops {
+  width: 580px;
+  height: 264px;
+  background: #0f172a;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  text-align: left;
+}
+
+/* Left Slim Icon Rail */
+.v-ops-rail {
+  width: 42px;
+  background: rgba(2, 6, 23, 0.55);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 14px;
+  gap: 12px;
+}
+
+.v-ops-rail-item {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.v-ops-rail-item.active {
+  color: #ffffff;
+  background: var(--primary);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+/* Main Dashboard */
+.v-ops-main {
+  flex: 1;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.v-ops-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.v-ops-title {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.v-ops-badge {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.v-ops-badge::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: #34d399;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #34d399;
+}
+
+/* 3-Metric Row */
+.v-ops-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.v-ops-card {
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 7px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.v-ops-label {
+  font-size: 8.5px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.v-ops-val {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.v-ops-val--emerald {
+  color: #34d399;
+}
+
+.v-ops-spark {
+  height: 14px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.v-ops-spark span {
+  flex: 1;
+  background: var(--primary-start);
+  border-radius: 1px;
+  opacity: 0.85;
+  animation: opsWave 2s ease-in-out infinite alternate;
+}
+
+.v-ops-spark span:nth-child(2) { animation-delay: 0.2s; }
+.v-ops-spark span:nth-child(3) { animation-delay: 0.4s; }
+.v-ops-spark span:nth-child(4) { animation-delay: 0.6s; }
+.v-ops-spark span:nth-child(5) { animation-delay: 0.8s; }
+.v-ops-spark span:nth-child(6) { animation-delay: 1s; }
+
+@keyframes opsWave {
+  from { opacity: 0.45; transform: scaleY(0.75); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+.v-ops-bar {
+  width: 100%;
+  height: 4px;
+  background: #0f172a;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.v-ops-bar-fill {
+  height: 100%;
+  width: 32%;
+  background: var(--accent-cyan);
+  border-radius: 2px;
+}
+
+.v-ops-sub {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Global Region Map */
+.v-ops-map {
+  flex: 1;
+  background: #020617;
+  border-radius: 7px;
+  border: 1px solid #1e293b;
+  position: relative;
+  overflow: hidden;
+}
+
+.v-ops-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.v-ops-autoscaler-pill {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  padding: 2px 6px;
+  border-radius: 4px;
+  z-index: 6;
+}
+
+.v-ops-region {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 5;
+}
+
+.v-ops-region--eu { top: 26%; left: 12%; }
+.v-ops-region--us { top: 60%; left: 42%; }
+.v-ops-region--ap { top: 34%; left: 72%; }
+
+.v-ops-node-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 2px #020617, 0 0 10px rgba(16, 185, 129, 0.5);
+  animation: opsPulseNode 2.2s infinite;
+}
+
+.v-ops-region--us .v-ops-node-dot { animation-delay: 0.6s; }
+.v-ops-region--ap .v-ops-node-dot { animation-delay: 1.2s; }
+
+@keyframes opsPulseNode {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.v-ops-region-tag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.v-ops-traffic-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.v-ops-traffic-path {
+  fill: none;
+  stroke: var(--primary-start);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 10;
+  stroke-dashoffset: 36;
+  animation: opsDashFlow 2s linear infinite;
+  opacity: 0.75;
+}
+
+@keyframes opsDashFlow {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Bottom Live Log */
+.v-ops-log {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 4px 9px;
+  border-radius: 5px;
+}
+
+.v-ops-log-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.v-ops-log-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  animation: blink 1.2s infinite;
+}
+
+.v-ops-log-saved {
+  color: #34d399;
+  font-weight: 700;
+}
