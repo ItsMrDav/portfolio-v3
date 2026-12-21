@@ -24,19 +24,19 @@ export default function About() {
   const [isVisible, setIsVisible] = useState(false);
   const [hasLoaded, setHasLoaded] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  
+
   // Scroll reveal for content
   const { ref: contentRef, isVisible: contentVisible } = useScrollReveal<HTMLDivElement>({
     threshold: 0.15,
     rootMargin: '0px 0px -100px 0px',
   });
-  
+
   // Check screen size - only show 3D on larger screens
   useEffect(() => {
     const checkScreenSize = () => {
       setShowVisual(window.innerWidth > 1024);
     };
-    
+
     checkScreenSize();
     window.addEventListener('resize', checkScreenSize);
     return () => window.removeEventListener('resize', checkScreenSize);
@@ -68,35 +68,35 @@ export default function About() {
 
     return () => observer.disconnect();
   }, [showVisual]);
-  
+
   return (
     <section id="about" className="about about--minimal" ref={sectionRef}>
       <div className="about__container">
-        
+
         <div className={`about__grid ${!showVisual ? 'about__grid--single' : ''}`}>
           {/* Text Content Side */}
-          <div 
+          <div
             ref={contentRef}
             className={`about__content-side scroll-reveal scroll-reveal--fade-up ${contentVisible ? 'visible' : ''}`}
           >
-             <div className="about__header-group">
-                <span className="about__pill">WHO I AM</span>
-             </div>
-             
-             <div className="about__body-text">
-                <p>
-                  I come from a multidisciplinary background in Business Management and International Trade, shaped by exposure to global markets, commercial strategy, and cross-functional decision-making. This foundation influences how I think about problems, value creation, and long-term impact.
-                </p>
-                <p>
-                  My unconventional path into tech began with Amazon eCommerce, where I became fascinated by digital infrastructure. I&apos;ve since built comprehensive full-stack expertise spanning frontend architecture to cloud-native backends with microservices and containerization.
-                </p>
-                <p>
-                  What sets me apart is bridging technical execution with commercial viability. I approach development with an analytical, product-minded perspective—understanding not just how to build, but why and for whom.
-                </p>
-                <p>
-                  I&apos;m seeking opportunities as a Developer or Cloud Engineer where I can solve complex technical challenges and contribute to impactful products.
-                </p>
-             </div>
+            <div className="about__header-group">
+              <span className="about__pill">WHO I AM</span>
+            </div>
+
+            <div className="about__body-text">
+              <p>
+                I bring a multidisciplinary foundation in Business Management, International Trade, and self-employment—forged through running ventures, managing budgets, and navigating global markets. That real-world ownership drives how I solve problems, optimize resources, and create lasting value.
+              </p>
+              <p>
+                My move into tech began in Amazon eCommerce, where digital infrastructure first hooked me. Building on a hands-on engineering background, I earned AWS Solutions Architect and FinOps Practitioner certifications to focus on scalable, well-architected cloud systems.
+              </p>
+              <p>
+                My edge lies in translating business goals into resilient cloud architecture. I approach infrastructure analytically, ensuring every workload is not just technically sound, but financially sustainable.
+              </p>
+              <p>
+                I&apos;m seeking Cloud Architecture, Cloud Engineering, or FinOps roles where I can solve complex infrastructure challenges and maximize cloud value.
+              </p>
+            </div>
           </div>
 
           {/* 3D Visual Side - Only shown on screens > 1024px */}
